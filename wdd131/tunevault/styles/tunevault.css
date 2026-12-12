@@ -18,8 +18,7 @@
   --bar-muted: #A39A8C;
   --bar-line: rgb(244 239 230 / 0.1);
 
-  --heading: "Fraunces", Georgia, serif;
-  --body: "Archivo", Arial, sans-serif;
+  --font: Arial, Helvetica, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --player-h: 88px;
 }
@@ -33,14 +32,14 @@ body {
   padding-bottom: var(--player-h);
   background: var(--paper);
   color: var(--ink);
-  font: 400 16px/24px var(--body);
+  font: 400 16px/24px var(--font);
 }
 
 h1,
 h2,
 h3 {
   margin: 0 0 8px;
-  font-family: var(--heading);
+  font-family: var(--font);
   font-weight: 400;
 }
 
@@ -142,7 +141,7 @@ button:active:not(:disabled) {
 .play {
   background: var(--record);
   color: #FFFFFF;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .primary:hover,
@@ -201,7 +200,7 @@ button:active:not(:disabled) {
   gap: 12px;
   margin-right: auto;
   color: var(--ink);
-  font: 500 22px/1 var(--heading);
+  font: 400 22px/1 var(--font);
   text-decoration: none;
 }
 
@@ -458,7 +457,7 @@ table {
 th {
   color: var(--stone);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   text-align: left;
 }
 
@@ -529,7 +528,7 @@ td {
 
 .track-title {
   padding: 0;
-  font-weight: 500;
+  font-weight: 400;
   text-align: left;
 }
 
@@ -590,7 +589,7 @@ td {
 }
 
 .now-title {
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .now-artist {

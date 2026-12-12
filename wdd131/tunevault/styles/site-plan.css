@@ -7,8 +7,8 @@
   --dust: #A39A8C;       /* secondary text on ink */
   --ink-raised: #2E2922; /* raised surface on ink */
 
-  --heading-font: "Fraunces", Georgia, serif;
-  --body-font: "Archivo", Arial, sans-serif;
+  --heading-font: Arial, Helvetica, sans-serif;
+  --body-font: Arial, Helvetica, sans-serif;
   --mono-font: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
   /* light neutrals, shared with the site */
@@ -39,7 +39,7 @@ body {
 
 h1, h2, h3 {
   font-family: var(--heading-font);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -195,7 +195,7 @@ table.pages td {
 
 table.pages th {
   background: var(--raised);
-  font-weight: 500;
+  font-weight: 400;
   font-size: 14px;
 }
 
@@ -284,7 +284,7 @@ figcaption {
 
 .swatch strong {
   display: block;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 15px;
   padding: 12px 12px 0;
 }
@@ -398,7 +398,7 @@ figcaption {
   padding: 0 16px;
   border-radius: 8px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .pd-btn.primary { background: var(--record); color: #FFFFFF; }
