@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="#2B3A55"/><circle cx="168" cy="92" r="40" fill="#E08A4F"/><rect y="150" width="240" height="90" fill="#1B2638"/><path d="M0 150 L70 104 L120 138 L170 96 L240 150 Z" fill="#3E5576"/><path d="M104 240 L124 150 L132 150 L152 240 Z" fill="#C9C3B6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t">
+  <title id="t">Road Trip Mix cover</title>
+  <rect width="240" height="240" fill="#C8963A"/>
+  <g fill="#1F1B16" font-family="Fraunces, Georgia, 'Times New Roman', serif">
+    <text x="20" y="36" font-size="13">TuneVault</text>
+    <text x="20" y="128" font-size="38">Road Trip</text>
+    <text x="20" y="170" font-size="38">Mix</text>
+    <text x="20" y="222" font-size="13">TV-001</text>
+    <text x="220" y="222" font-size="13" text-anchor="end">Jacob</text>
+  </g>
+  <line x1="20" y1="200" x2="220" y2="200" stroke="#1F1B16" stroke-opacity="0.4"/>
+</svg>

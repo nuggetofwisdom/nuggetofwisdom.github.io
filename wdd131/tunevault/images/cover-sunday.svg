@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="#D9CFB8"/><circle cx="120" cy="120" r="64" fill="#C5704A"/><rect y="160" width="240" height="80" fill="#6E8A6A"/><rect y="196" width="240" height="44" fill="#55704F"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t">
+  <title id="t">Sunday Morning cover</title>
+  <rect width="240" height="240" fill="#C8846B"/>
+  <g fill="#1F1B16" font-family="Fraunces, Georgia, 'Times New Roman', serif">
+    <text x="20" y="36" font-size="13">TuneVault</text>
+    <text x="20" y="128" font-size="38">Sunday</text>
+    <text x="20" y="170" font-size="38">Morning</text>
+    <text x="20" y="222" font-size="13">TV-003</text>
+    <text x="220" y="222" font-size="13" text-anchor="end">Priya</text>
+  </g>
+  <line x1="20" y1="200" x2="220" y2="200" stroke="#1F1B16" stroke-opacity="0.4"/>
+</svg>

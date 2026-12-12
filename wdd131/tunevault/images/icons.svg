@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- TuneVault icons, drawn on a 20 x 20 grid.
+       Player controls are solid. The rest are 1.5 lines, styled by .icon in the CSS. -->
+  <symbol id="play" viewBox="0 0 20 20">
+    <path d="M6 3.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="pause" viewBox="0 0 20 20">
+    <path d="M5 3.5h3.5v13H5zM11.5 3.5H15v13h-3.5z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="prev" viewBox="0 0 20 20">
+    <path d="M4 4h2.5v12H4zM16.5 4v12L7.5 10z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="next" viewBox="0 0 20 20">
+    <path d="M13.5 4H16v12h-2.5zM3.5 4v12l9-6z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="shuffle" viewBox="0 0 20 20">
+    <path d="M2.5 6h3.5l7 8h4.5M2.5 14h3.5l2-2.3M11 8.3 13 6h4.5"/>
+    <path d="M15.5 4l2 2-2 2M15.5 12l2 2-2 2"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 20 20">
+    <path d="M10 16.5S2.5 12.3 2.5 7.3A3.7 3.7 0 0 1 10 5.6a3.7 3.7 0 0 1 7.5 1.7c0 5-7.5 9.2-7.5 9.2z"/>
+  </symbol>
+  <symbol id="search" viewBox="0 0 20 20">
+    <circle cx="8.5" cy="8.5" r="5.5"/>
+    <path d="M12.5 12.5 17 17"/>
+  </symbol>
+  <symbol id="menu" viewBox="0 0 20 20">
+    <path d="M3 6.5h14M3 13.5h9"/>
+  </symbol>
+  <symbol id="volume" viewBox="0 0 20 20">
+    <path d="M2.5 7.5h3L10 4v12l-4.5-3.5h-3z" fill="currentColor" stroke="none"/>
+    <path d="M13 7a4 4 0 0 1 0 6M15.5 4.5a7.5 7.5 0 0 1 0 11"/>
+  </symbol>
+  <symbol id="back" viewBox="0 0 20 20">
+    <path d="M16.5 10h-13M8.5 5l-5 5 5 5"/>
+  </symbol>
+</svg>

@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="#18213A"/><circle cx="70" cy="70" r="28" fill="#D9D3C4"/><circle cx="82" cy="62" r="26" fill="#18213A"/><rect x="40" y="140" width="160" height="12" rx="2" fill="#5B6B8C"/><rect x="56" y="152" width="8" height="48" fill="#5B6B8C"/><rect x="176" y="152" width="8" height="48" fill="#5B6B8C"/><rect x="128" y="110" width="40" height="30" rx="2" fill="#8FA7C9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t">
+  <title id="t">Late Night Study cover</title>
+  <rect width="240" height="240" fill="#2B4257"/>
+  <g fill="#F4EFE6" font-family="Fraunces, Georgia, 'Times New Roman', serif">
+    <text x="20" y="36" font-size="13">TuneVault</text>
+    <text x="20" y="128" font-size="38">Late Night</text>
+    <text x="20" y="170" font-size="38">Study</text>
+    <text x="20" y="222" font-size="13">TV-002</text>
+    <text x="220" y="222" font-size="13" text-anchor="end">Maya</text>
+  </g>
+  <line x1="20" y1="200" x2="220" y2="200" stroke="#F4EFE6" stroke-opacity="0.4"/>
+</svg>

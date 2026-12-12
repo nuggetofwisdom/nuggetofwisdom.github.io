@@ -1,96 +1,168 @@
+// home.js runs on index.html: playlist shelf, search, recently played and the request form.
+
 const grid = document.querySelector("#grid");
 const noResults = document.querySelector("#no-results");
+const searchBox = document.querySelector("#search");
 const form = document.querySelector("#request-form");
-const formMsg = document.querySelector("#form-msg");
-const spotifyPrefix = "https://open.spotify.com/playlist/";
+const formMessage = document.querySelector("#form-msg");
+const spotifyStart = "https://open.spotify.com/playlist/";
 
-function renderPlaylists(list, term = "") {
-  noResults.hidden = list.length > 0;
-  noResults.textContent = `No playlists match "${term}"`;
-  grid.innerHTML = list.map(p => `
-    <article class="card playlist-card">
-      <a class="card-link" href="playlist.html?id=${p.id}">
-        <img src="${p.cover}" alt="" width="240" height="240" loading="lazy">
-        <h3>${p.name}</h3>
+// ---------- playlists
+
+function renderPlaylists(playlists, term) {
+  if (playlists.length === 0) {
+    noResults.textContent = `No playlists match "${term}"`;
+    noResults.hidden = false;
+  } else {
+    noResults.hidden = true;
+  }
+
+  grid.innerHTML = playlists.map(playlist => `
+    <article class="playlist-card">
+      <a class="card-link" href="playlist.html?id=${playlist.id}">
+        <img src="${playlist.cover}" alt="" width="240" height="240" loading="lazy">
+        <h3>${playlist.name}</h3>
       </a>
-      <p class="meta">${p.tracks.length} songs · by ${p.owner}</p>
-      <p class="sync-light">Synced ${lastSync}</p>
-      <button class="play card-play" type="button" data-id="${p.id}" aria-label="Play ${p.name}">${icon("play")}</button>
+      <p class="meta">${playlist.tracks.length} songs · by ${playlist.owner}</p>
+      <p class="stamp">Synced ${lastSync}</p>
+      <button class="play card-play" type="button" data-id="${playlist.id}" aria-label="Play ${playlist.name}">${icon("play")}</button>
     </article>`).join("");
 }
 
+// one listener on the grid handles every card's play button
 grid.addEventListener("click", event => {
   const button = event.target.closest(".card-play");
-  if (!button) return;
-  const playlist = library.find(p => p.id === button.dataset.id);
+  if (!button) {
+    return;
+  }
+  const playlist = library.find(item => item.id === button.dataset.id);
   playQueue(playlist.tracks, 0, playlist.id);
 });
 
-document.querySelector("#search").addEventListener("input", event => {
-  const term = event.target.value.trim().toLowerCase();
-  const matches = library.filter(p =>
-    p.name.toLowerCase().includes(term) ||
-    p.tracks.some(t => t.title.toLowerCase().includes(term) || t.artist.toLowerCase().includes(term))
-  );
-  renderPlaylists(matches, event.target.value.trim());
-});
-
-function renderRecent() {
-  const recent = store.get("tv-recent", [])
-    .map(r => ({ song: findSong(r.song), playlist: library.find(p => p.id === r.playlist) }))
-    .filter(r => r.song);
-  document.querySelector("#recent").innerHTML = recent.length
-    ? recent.map(({ song, playlist }) => `
-        <li class="${song.id === currentTrackId() ? "active" : ""}">
-          <span class="song">${playlist ? `<a href="playlist.html?id=${playlist.id}">${song.title}</a>` : song.title}</span>
-          <span class="artist">${song.artist}</span>
-          <span class="time">${fmt(song.duration)}</span>
-        </li>`).join("")
-    : `<li class="empty">Nothing yet. Play a song and it will show up here.</li>`;
+function matchesSearch(playlist, term) {
+  if (playlist.name.toLowerCase().includes(term)) {
+    return true;
+  }
+  return playlist.tracks.some(track =>
+    track.title.toLowerCase().includes(term) || track.artist.toLowerCase().includes(term));
 }
 
+searchBox.addEventListener("input", () => {
+  const typed = searchBox.value.trim();
+  const term = typed.toLowerCase();
+  const matches = library.filter(playlist => matchesSearch(playlist, term));
+  renderPlaylists(matches, typed);
+});
+
+// ---------- recently played
+
+function renderRecent() {
+  const list = document.querySelector("#recent");
+  const recent = loadData("tv-recent", []);
+  const items = [];
+
+  recent.forEach(item => {
+    const song = findSong(item.song);
+    if (!song) {
+      return;
+    }
+    const playlist = library.find(p => p.id === item.playlist);
+    let title = song.title;
+    if (playlist) {
+      title = `<a href="playlist.html?id=${playlist.id}">${song.title}</a>`;
+    }
+    let className = "";
+    if (song.id === currentTrackId()) {
+      className = "active";
+    }
+    items.push(`
+      <li class="${className}">
+        <span class="song">${title}</span>
+        <span class="artist">${song.artist}</span>
+        <span class="time">${formatTime(song.duration)}</span>
+      </li>`);
+  });
+
+  if (items.length === 0) {
+    list.innerHTML = `<li class="empty">Nothing yet. Play a song and it will show up here.</li>`;
+  } else {
+    list.innerHTML = items.join("");
+  }
+}
+
+// player.js calls this whenever a new song starts
+function onTrackChange() {
+  renderRecent();
+}
+
+// ---------- playlist requests
+
 function renderRequests() {
-  const requests = store.get("tv-requests", []);
-  document.querySelector("#requests").innerHTML = requests.length
-    ? requests.map(r => `
-        <tr>
-          <td><a href="${esc(r.link)}" rel="noopener">${esc(r.playlist)}</a></td>
-          <td>${esc(r.name)}</td>
-          <td class="time">${esc(r.date)}</td>
-          <td>${esc(r.status)}</td>
-        </tr>`).join("")
-    : `<tr><td colspan="4" class="empty">No requests yet</td></tr>`;
+  const table = document.querySelector("#requests");
+  const requests = loadData("tv-requests", []);
+
+  if (requests.length === 0) {
+    table.innerHTML = `<tr><td colspan="4" class="empty">No requests yet</td></tr>`;
+    return;
+  }
+
+  // requests come from what people typed, so escape them before showing them
+  table.innerHTML = requests.map(request => `
+    <tr>
+      <td><a href="${escapeHtml(request.link)}" rel="noopener">${escapeHtml(request.playlist)}</a></td>
+      <td>${escapeHtml(request.name)}</td>
+      <td class="time">${escapeHtml(request.date)}</td>
+      <td>${escapeHtml(request.status)}</td>
+    </tr>`).join("");
+}
+
+function showFormMessage(text, ok) {
+  formMessage.textContent = text;
+  formMessage.classList.toggle("ok", ok);
 }
 
 form.addEventListener("submit", event => {
   event.preventDefault();
-  const { name, playlist, link } = Object.fromEntries(new FormData(form));
+
   const fields = [form.elements.name, form.elements.playlist, form.elements.link];
-  fields.forEach(f => f.removeAttribute("aria-invalid"));
-  formMsg.classList.remove("ok");
+  fields.forEach(field => field.removeAttribute("aria-invalid"));
 
-  const empty = fields.filter(f => !f.value.trim());
-  if (empty.length) {
-    empty.forEach(f => f.setAttribute("aria-invalid", "true"));
-    formMsg.textContent = "Fill in every field";
+  const emptyFields = fields.filter(field => field.value.trim() === "");
+  if (emptyFields.length > 0) {
+    emptyFields.forEach(field => field.setAttribute("aria-invalid", "true"));
+    showFormMessage("Fill in every field", false);
     return;
   }
-  if (!link.trim().startsWith(spotifyPrefix)) {
+
+  const link = form.elements.link.value.trim();
+  if (!link.startsWith(spotifyStart)) {
     form.elements.link.setAttribute("aria-invalid", "true");
-    formMsg.textContent = `That doesn't look like a Spotify playlist link. It should start with ${spotifyPrefix}`;
+    showFormMessage(`That doesn't look like a Spotify playlist link. It should start with ${spotifyStart}`, false);
     return;
   }
 
-  const date = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  store.set("tv-requests", [...store.get("tv-requests", []), { name, playlist: playlist.trim(), link: link.trim(), date, status: "Queued" }]);
+  const request = {
+    name: form.elements.name.value,
+    playlist: form.elements.playlist.value.trim(),
+    link: link,
+    date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+    status: "Queued"
+  };
+  const requests = loadData("tv-requests", []);
+  requests.push(request);
+  saveData("tv-requests", requests);
+
   renderRequests();
-  formMsg.textContent = `"${playlist.trim()}" is queued for tonight's sync`;
-  formMsg.classList.add("ok");
+  showFormMessage(`"${request.playlist}" is queued for tonight's sync`, true);
   form.reset();
 });
 
-form.elements.name.insertAdjacentHTML("beforeend", team.map(member => `<option>${member}</option>`).join(""));
-document.addEventListener("trackchange", renderRecent);
-renderPlaylists(library);
+// ---------- start
+
+team.forEach(member => {
+  form.elements.name.insertAdjacentHTML("beforeend", `<option>${member}</option>`);
+});
+
+renderPlaylists(library, "");
 renderRecent();
 renderRequests();

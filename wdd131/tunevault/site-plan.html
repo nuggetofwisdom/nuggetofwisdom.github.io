@@ -8,7 +8,7 @@
   <meta name="author" content="Jacob Mumford">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="images/tunevault-icon.svg">
   <link rel="stylesheet" href="styles/site-plan.css">
 </head>
@@ -66,7 +66,7 @@
     │   ├── home.js
     │   └── playlist.js
     ├── audio/             (Creative Commons demo tracks)
-    └── images/            (logo, playlist covers, wireframes)</pre>
+    └── images/            (logo, icons, playlist covers, wireframes)</pre>
       <p class="note">The site will use a demo library of Creative Commons songs so it works on GitHub Pages for anyone grading it. Connecting it to our real server is a stretch goal (see Dynamic elements, item 10).</p>
     </section>
 
@@ -74,37 +74,37 @@
     <section id="logo">
       <h2>Logo</h2>
       <figure class="logo-figure">
-        <img src="images/tunevault-logo.svg" alt="TuneVault logo: a brass vault dial with a play button in the center, next to the TuneVault wordmark" width="440" height="128">
+        <img src="images/tunevault-logo.svg" alt="TuneVault logo: a record sliding out of its sleeve, next to the TuneVault wordmark" width="440" height="128">
         <div class="logo-variants">
           <img src="images/tunevault-icon.svg" alt="TuneVault mark on its own" width="64" height="64">
         </div>
-        <figcaption>The mark is a vault dial with a play button in the middle. The vault stands for the music we keep on our own server. On its own, the mark is the favicon and the icon in the site header.</figcaption>
+        <figcaption>The mark is a record sliding out of its sleeve, in ink, paper and record red. The wordmark is set in Fraunces. On its own, the mark is the favicon and the icon in the site header.</figcaption>
       </figure>
     </section>
 
     <!-- ============================== COLORS -->
     <section id="colors">
       <h2>Color scheme</h2>
-      <p class="lede">TuneVault uses a dark theme, like most music players. It is easy on the eyes at night and lets album covers carry the color. Brass is the one accent: the Play button, the song that is playing, and the sync light, a small dot that shows when a playlist was last synced, like the status light on the server. Signal blue is only for links, the progress bar and the keyboard focus ring.</p>
+      <p class="lede">TuneVault looks like an album sleeve and its liner notes: warm paper, black ink, and one record-label red. The red is only for the Play button, the song that is playing, the keyboard focus ring and the sync stamp, which shows when a playlist was last synced, like a due-date stamp in a library book. The playlist covers carry the rest of the color, each in its own sleeve color. The player bar is ink, like the spine of a sleeve.</p>
       <ul class="swatches">
-        <li class="swatch midnight"><span class="chip"></span><strong>Midnight</strong><span class="hex">#0F1420</span><small>Page background</small></li>
-        <li class="swatch graphite"><span class="chip"></span><strong>Graphite</strong><span class="hex">#1E2636</span><small>Cards, header, player bar</small></li>
-        <li class="swatch brass"><span class="chip"></span><strong>Brass</strong><span class="hex">#F2A93B</span><small>Buttons, active song, logo</small></li>
-        <li class="swatch signal"><span class="chip"></span><strong>Signal</strong><span class="hex">#5CC8D6</span><small>Links, progress bar, focus</small></li>
-        <li class="swatch paper"><span class="chip"></span><strong>Paper</strong><span class="hex">#F3F1EC</span><small>Main text</small></li>
-        <li class="swatch muted"><span class="chip"></span><strong>Muted</strong><span class="hex">#9AA3B2</span><small>Artist names, labels</small></li>
+        <li class="swatch paper"><span class="chip"></span><strong>Paper</strong><span class="hex">#F4EFE6</span><small>Page background</small></li>
+        <li class="swatch sleeve"><span class="chip"></span><strong>Sleeve</strong><span class="hex">#FBF8F2</span><small>Inputs, hover rows</small></li>
+        <li class="swatch ink"><span class="chip"></span><strong>Ink</strong><span class="hex">#1F1B16</span><small>Main text, player bar</small></li>
+        <li class="swatch stone"><span class="chip"></span><strong>Stone</strong><span class="hex">#5E554A</span><small>Artist names, labels</small></li>
+        <li class="swatch record"><span class="chip"></span><strong>Record red</strong><span class="hex">#B8432F</span><small>Play, active song, sync stamp</small></li>
+        <li class="swatch covers"><span class="chip"></span><strong>Sleeve colors</strong><span class="hex">#C8963A #2B4257 #C8846B #55603A</span><small>Playlist covers only</small></li>
       </ul>
       <div class="player-demo" aria-label="Example of the TuneVault player in the color scheme, with demo data">
         <div class="pd-top">
-          <div class="pd-cover" role="img" aria-label="Album cover: a sunset over a lake"></div>
+          <div class="pd-cover" role="img" aria-label="Road Trip Mix cover"><span>Road Trip<br>Mix</span></div>
           <div>
             <p class="pd-kicker">Playlist</p>
             <p class="pd-title">Road Trip Mix</p>
             <p class="pd-meta">Synced by Jacob · 24 songs · 1 hr 22 min</p>
-            <span class="sync-light">Synced 3:04 AM today</span>
+            <span class="stamp">Synced 3:04 AM, Nov 28</span>
             <div class="pd-actions">
-              <span class="pd-btn primary"><svg class="icon filled" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Play</span>
-              <span class="pd-btn secondary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>Shuffle</span>
+              <span class="pd-btn primary"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#play"></use></svg>Play</span>
+              <span class="pd-btn secondary"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#shuffle"></use></svg>Shuffle</span>
             </div>
           </div>
         </div>
@@ -123,17 +123,17 @@
       <h2>Fonts</h2>
       <div class="font-grid">
         <div class="font-card">
-          <p class="font-name">Space Grotesk (Google Fonts)</p>
+          <p class="font-name">Fraunces (Google Fonts)</p>
           <p class="sample-heading">Your team's playlists, stored at home</p>
-          <p>Headings, playlist titles and the logo wordmark. Weight 500. Fallback: <code>sans-serif</code>.</p>
+          <p>Headings, playlist titles, covers and the logo wordmark. A soft serif, like the type on a record sleeve. Weight 400. Fallback: <code>Georgia, serif</code>.</p>
         </div>
         <div class="font-card">
-          <p class="font-name">Inter (Google Fonts)</p>
+          <p class="font-name">Archivo (Google Fonts)</p>
           <p class="sample-body">Paste a public Spotify playlist link. New songs are added every night.</p>
-          <p>Body text, buttons, forms and the track list. Weights 400 and 500. Fallback: <code>sans-serif</code>.</p>
+          <p>Body text, buttons, forms and the track list, with tabular numbers for times. Weights 400 and 500. Fallback: <code>Arial, sans-serif</code>.</p>
         </div>
       </div>
-      <p class="note">Icons come from the free Lucide line icon set, at 16px with a 1.5px stroke, in the same color as the text next to them. The site uses no emoji.</p>
+      <p class="note">The icons are a small set drawn for TuneVault in <code>images/icons.svg</code>, on a 20px grid: solid shapes for the player controls and 1.5px lines for the rest, in the same color as the text next to them. The site uses no emoji.</p>
     </section>
 
     <!-- ============================== DYNAMIC ELEMENTS -->
@@ -145,7 +145,7 @@
         <li><strong>Live search.</strong> An <code>input</code> event listener on the search box uses <code>filter()</code> and <code>includes()</code> to show only matching playlists and songs as the user types. If nothing matches, a "No results" message appears.</li>
         <li><strong>Audio player.</strong> One JavaScript <code>Audio</code> object plays the songs. Event listeners control play/pause, next, previous, volume and seeking. The <code>timeupdate</code> event moves the progress bar and updates the time. When a song ends, the next one starts.</li>
         <li><strong>Shuffle and queue.</strong> Play and Shuffle buttons build a queue array. Shuffle makes a copy of the track array and mixes it into a random order.</li>
-        <li><strong>Highlight the current song.</strong> The row of the song that is playing gets an <code>active</code> class (with <code>classList</code>) so it shows in brass. The same brass dot is the sync light next to each playlist's last sync time.</li>
+        <li><strong>Highlight the current song.</strong> The row of the song that is playing gets an <code>active</code> class (with <code>classList</code>) so it shows in record red. The same red marks the sync stamp next to each playlist's last sync time.</li>
         <li><strong>localStorage.</strong> The site remembers the last 5 songs played (Recently played), favorite songs and playlists, the volume level, and the playlist requests. These stay after the browser is closed.</li>
         <li><strong>Request form with validation.</strong> On submit, JavaScript checks that every field is filled in and that the link starts with <code>https://open.spotify.com/playlist/</code>. It shows an error or a success message, saves the request, and adds a row to the Pending requests table.</li>
         <li><strong>Child page from the URL.</strong> <code>playlist.html</code> reads the <code>id</code> from the URL with <code>URLSearchParams</code>, uses <code>find()</code> to get that playlist, and fills in the title, song count and total time (added up with <code>reduce()</code>). If the id is not found, it says so and links back to the home page.</li>
@@ -299,8 +299,8 @@ WHEN a heart button is clicked
       <h3>Playlist page (playlist.html)</h3>
       <dl class="copy">
         <dt>Back link</dt><dd>← All playlists</dd>
-        <dt>Playlist header</dt><dd>Playlist<br>[Playlist name]<br>Synced by [owner] · [24] songs · [1 hr 22 min]<br>Sync light + "Synced [time and date]"</dd>
-        <dt>Buttons</dt><dd>Play · Shuffle · Favorite (each with a Lucide icon)</dd>
+        <dt>Playlist header</dt><dd>Playlist<br>[Playlist name]<br>Synced by [owner] · [24] songs · [1 hr 22 min]<br>Sync stamp: "Synced [time and date]"</dd>
+        <dt>Buttons</dt><dd>Play · Shuffle · Favorite (each with an icon)</dd>
         <dt>Track table headings</dt><dd># · Title · Artist · Album · Time</dd>
         <dt>Note under the table</dt><dd>Want to change this playlist? Edit it on Spotify. Changes show up here after the next nightly sync.</dd>
         <dt>Playlist not found</dt><dd>We couldn't find that playlist. It may still be syncing, so check back after tonight's sync. ← Back to all playlists</dd>

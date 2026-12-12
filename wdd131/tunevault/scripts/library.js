@@ -1,8 +1,11 @@
-// Demo library. The real site would load this from the team's server (stretch goal).
+// library.js holds the demo music library.
+// The real site would load this from the team's server (the stretch goal in the plan).
+
 const team = ["Jacob", "Maya", "Priya", "Tanner"];
 
 const lastSync = "3:04 AM, Nov 28";
 
+// every demo song uses the same license
 const credit = {
   text: "Demo audio made for TuneVault, CC0 1.0",
   url: "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -16,17 +19,27 @@ const songs = [
   { id: "night-shift", title: "Night Shift", artist: "Ember Hollow", album: "Shoreline", duration: 38 },
   { id: "porch-lights", title: "Porch Lights", artist: "Juniper Kay", album: "Eastern Idaho", duration: 38 },
   { id: "late-library", title: "Late Library", artist: "The Overpass", album: "Exit Ramps", duration: 41 }
-].map(song => ({ ...song, file: `audio/${song.id}.mp3`, credit }));
+];
 
-const findSong = id => songs.find(song => song.id === id);
+// each song's file is named after its id
+songs.forEach(song => {
+  song.file = `audio/${song.id}.mp3`;
+  song.credit = credit;
+});
+
+function findSong(id) {
+  return songs.find(song => song.id === id);
+}
 
 const library = [
   { id: "road-trip", name: "Road Trip Mix", owner: "Jacob", trackIds: ["mile-marker-9", "snake-river-light", "low-tide", "porch-lights"] },
   { id: "late-night", name: "Late Night Study", owner: "Maya", trackIds: ["late-library", "night-shift", "low-tide"] },
   { id: "sunday", name: "Sunday Morning", owner: "Priya", trackIds: ["porch-lights", "snake-river-light", "late-library"] },
   { id: "deep-focus", name: "Deep Focus", owner: "Tanner", trackIds: ["night-shift", "late-library", "low-tide", "mile-marker-9"] }
-].map(playlist => ({
-  ...playlist,
-  cover: `images/cover-${playlist.id}.svg`,
-  tracks: playlist.trackIds.map(findSong)
-}));
+];
+
+// turn each list of song ids into the song objects, and add the cover image
+library.forEach(playlist => {
+  playlist.cover = `images/cover-${playlist.id}.svg`;
+  playlist.tracks = playlist.trackIds.map(findSong);
+});

@@ -16,16 +16,16 @@
     const ok = (cond, msg) => { console.assert(cond, msg); return cond; };
     const results = [
       ok(shuffle([1, 2, 3, 4]).sort().join() === "1,2,3,4", "shuffle keeps every item"),
-      ok(fmt(65) === "1:05" && fmt(NaN) === "0:00", "fmt formats m:ss and handles NaN"),
+      ok(formatTime(65) === "1:05" && formatTime(NaN) === "0:00", "formatTime formats m:ss and handles NaN"),
       ok(library.every(p => p.tracks.every(Boolean)), "every track id in library.js points to a song"),
-      ok((localStorage.setItem("tv-recent", "{bad json"), store.get("tv-recent", []).length === 0), "bad JSON falls back"),
-      ok((localStorage.setItem("tv-recent", "[null]"), store.get("tv-recent", []).length === 0), "null entries are dropped"),
-      ok((localStorage.setItem("tv-volume", '"loud"'), store.get("tv-volume", 0.8) === 0.8), "wrong type falls back")
+      ok((localStorage.setItem("tv-recent", "{bad json"), loadData("tv-recent", []).length === 0), "bad JSON falls back"),
+      ok((localStorage.setItem("tv-recent", "[null]"), loadData("tv-recent", []).length === 0), "null entries are dropped"),
+      ok((localStorage.setItem("tv-volume", '"loud"'), loadData("tv-volume", 0.8) === 0.8), "wrong type falls back")
     ];
     localStorage.clear();
     const all = library.flatMap(p => p.tracks);
     all.forEach((t, i) => playQueue(all, i, "check"));
-    results.push(ok(store.get("tv-recent", []).length === 5, "recently played keeps 5"));
+    results.push(ok(loadData("tv-recent", []).length === 5, "recently played keeps 5"));
     results.push(ok(toggleFavorite("x") && !toggleFavorite("x"), "favorite toggles on and off"));
     audio.pause();
     localStorage.clear();
