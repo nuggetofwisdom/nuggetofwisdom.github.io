@@ -36,9 +36,9 @@
   <main>
     <!-- ============================== PURPOSE & AUDIENCE -->
     <section id="purpose">
-      <h2>Purpose and Audience</h2>
-      <p><strong>Purpose:</strong> TuneVault is the web player for my team's self-hosted music server. Spotify playlists are synced to our own server, and TuneVault lets us browse those playlists, search them, play songs in the browser, and request new playlists, all from one simple site.</p>
-      <p><strong>Audience:</strong> The site is for the small group of students on my project team, who use it on laptops and phones. They want to press play fast, so the design keeps the playlists and the player front and center.</p>
+      <h2>Purpose and audience</h2>
+      <p><strong>Purpose:</strong> TuneVault is the web player for my team's self-hosted music server. Spotify playlists are synced to our own server, and TuneVault lets us browse those playlists, search them, play songs in the browser, and request new playlists.</p>
+      <p><strong>Audience:</strong> The site is for the small group of students on my project team, who use it on laptops and phones. They want to press play fast, so the playlists and the player come first on every page.</p>
 
       <h3>Pages</h3>
       <table class="pages">
@@ -67,7 +67,7 @@
     │   └── playlist.js
     ├── audio/             (Creative Commons demo tracks)
     └── images/            (logo, playlist covers, wireframes)</pre>
-      <p class="note">The site will use a demo library of Creative Commons songs so it works on GitHub Pages for anyone grading it. Connecting it to our real server is a stretch goal (see Dynamic Elements, item 10).</p>
+      <p class="note">The site will use a demo library of Creative Commons songs so it works on GitHub Pages for anyone grading it. Connecting it to our real server is a stretch goal (see Dynamic elements, item 10).</p>
     </section>
 
     <!-- ============================== LOGO -->
@@ -78,13 +78,13 @@
         <div class="logo-variants">
           <img src="images/tunevault-icon.svg" alt="TuneVault mark on its own" width="64" height="64">
         </div>
-        <figcaption>The mark is a vault dial with a play button in the middle: music kept safe at home and ready to play. The mark on its own is the favicon and sits in the site header.</figcaption>
+        <figcaption>The mark is a vault dial with a play button in the middle. The vault stands for the music we keep on our own server. On its own, the mark is the favicon and the icon in the site header.</figcaption>
       </figure>
     </section>
 
     <!-- ============================== COLORS -->
     <section id="colors">
-      <h2>Color Scheme</h2>
+      <h2>Color scheme</h2>
       <p class="lede">TuneVault uses a dark theme, like most music players. It is easy on the eyes at night and lets album covers carry the color. Brass is the one accent: the Play button, the song that is playing, and the sync light, a small dot that shows when a playlist was last synced, like the status light on the server. Signal blue is only for links, the progress bar and the keyboard focus ring.</p>
       <ul class="swatches">
         <li class="swatch midnight"><span class="chip"></span><strong>Midnight</strong><span class="hex">#0F1420</span><small>Page background</small></li>
@@ -138,7 +138,7 @@
 
     <!-- ============================== DYNAMIC ELEMENTS -->
     <section id="dynamic">
-      <h2>Description of the Dynamic Elements</h2>
+      <h2>Description of the dynamic elements</h2>
       <p class="lede">JavaScript will build most of the page content from data and respond to what the user clicks and types.</p>
       <ol class="dynamic-list">
         <li><strong>Playlist cards built from data.</strong> The library is an array of playlist objects (id, name, owner, cover, tracks). JavaScript loops through it and builds each card with a template literal, then adds the cards to the page. Cover images use <code>loading="lazy"</code>.</li>
@@ -148,7 +148,7 @@
         <li><strong>Highlight the current song.</strong> The row of the song that is playing gets an <code>active</code> class (with <code>classList</code>) so it shows in brass. The same brass dot is the sync light next to each playlist's last sync time.</li>
         <li><strong>localStorage.</strong> The site remembers the last 5 songs played (Recently played), favorite songs and playlists, the volume level, and the playlist requests. These stay after the browser is closed.</li>
         <li><strong>Request form with validation.</strong> On submit, JavaScript checks that every field is filled in and that the link starts with <code>https://open.spotify.com/playlist/</code>. It shows an error or a success message, saves the request, and adds a row to the Pending requests table.</li>
-        <li><strong>Child page from the URL.</strong> <code>playlist.html</code> reads the <code>id</code> from the URL with <code>URLSearchParams</code>, uses <code>find()</code> to get that playlist, and fills in the title, song count and total time (added up with <code>reduce()</code>). If the id is not found, it shows a friendly message.</li>
+        <li><strong>Child page from the URL.</strong> <code>playlist.html</code> reads the <code>id</code> from the URL with <code>URLSearchParams</code>, uses <code>find()</code> to get that playlist, and fills in the title, song count and total time (added up with <code>reduce()</code>). If the id is not found, it says so and links back to the home page.</li>
         <li><strong>Responsive menu and footer.</strong> A hamburger button toggles the navigation on small screens and updates <code>aria-expanded</code>. The footer shows the current year and <code>document.lastModified</code>.</li>
         <li><strong>Stretch goal: connect to the real server.</strong> If there is time, a "Server mode" will load playlists from our team's music server with <code>fetch()</code> instead of the demo data. This only works for team members connected to our private network, so the demo data stays as the default.</li>
       </ol>
@@ -156,7 +156,7 @@
 
     <!-- ============================== PSEUDOCODE -->
     <section id="pseudocode">
-      <h2>Pseudocode – Computational Thinking</h2>
+      <h2>Pseudocode: computational thinking</h2>
 
       <h3>Shared on both pages (player.js)</h3>
 <pre class="pseudo">SET audio TO a new Audio object
@@ -282,12 +282,12 @@ WHEN a heart button is clicked
       <h3>Home page (index.html)</h3>
       <dl class="copy">
         <dt>Hero heading</dt><dd>Your team's playlists, stored at home</dd>
-        <dt>Hero text</dt><dd>TuneVault plays the playlists our team has saved to our own server. Search for a song, pick a playlist, and press play.</dd>
+        <dt>Hero text</dt><dd>TuneVault plays the playlists our team has saved to our own server. Search for a song or pick a playlist, then press play.</dd>
         <dt>Search placeholder</dt><dd>Search songs and artists</dd>
         <dt>No results</dt><dd>No playlists match "[search term]"</dd>
         <dt>Section: Team playlists</dt><dd>Synced from Spotify and stored on the TuneVault server. Choose one to see every song.</dd>
         <dt>Playlist card</dt><dd>[Playlist name] · [24] songs · by [owner]</dd>
-        <dt>Section: Recently played</dt><dd>Picks up where you left off on this device.</dd>
+        <dt>Section: Recently played</dt><dd>The last five songs you played on this device.</dd>
         <dt>Recently played (empty)</dt><dd>Nothing yet. Play a song and it will show up here.</dd>
         <dt>Section: Request a playlist</dt><dd>Paste a link to a public Spotify playlist. The server checks for new requests every night and adds the songs to the library.</dd>
         <dt>Form labels</dt><dd>Your name · Playlist name · Spotify playlist link · Send request</dd>
@@ -323,7 +323,7 @@ WHEN a heart button is clicked
   </main>
 
   <footer class="plan-footer">
-    <p>TuneVault Web App Plan · Jacob Mumford · WDD 131 · Brigham Young University–Idaho</p>
+    <p>TuneVault web app plan · Jacob Mumford · WDD 131 · Brigham Young University-Idaho</p>
   </footer>
 </body>
 </html>
