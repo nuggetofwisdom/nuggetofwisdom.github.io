@@ -54,16 +54,17 @@
     ├── site-plan.html
     ├── index.html
     ├── playlist.html
+    ├── check.html         (self-check for the shared code, results in the console)
     ├── styles/
     │   ├── site-plan.css
     │   └── tunevault.css
     ├── scripts/
-    │   ├── library.js     (playlist data: array of objects)
+    │   ├── library.js     (songs and playlists: arrays of objects)
     │   ├── player.js      (audio player shared by both pages)
     │   ├── home.js
     │   └── playlist.js
     ├── audio/             (Creative Commons demo tracks)
-    └── images/            (logo, icons, playlist covers, wireframes)</pre>
+    └── images/            (logo, icons.svg, playlist covers, wireframes)</pre>
       <p class="note">The site will use a demo library of Creative Commons songs so it works on GitHub Pages for anyone grading it. Connecting it to our real server is a stretch goal (see Dynamic elements, item 10).</p>
     </section>
 
@@ -120,12 +121,12 @@
       <h2>Fonts</h2>
       <div class="font-grid">
         <div class="font-card">
-          <p class="font-name">Arial, headings</p>
+          <p class="font-name">Arial for headings</p>
           <p class="sample-heading">Your team's playlists, stored at home</p>
           <p>Headings, playlist titles, covers and the logo wordmark. Weight 400, with size doing the work instead of bold. It's already on almost every computer and phone, so there's nothing to download. Fallback: <code>Helvetica, sans-serif</code>.</p>
         </div>
         <div class="font-card">
-          <p class="font-name">Arial, body text</p>
+          <p class="font-name">Arial for body text</p>
           <p class="sample-body">Paste a public Spotify playlist link. New songs are added every night.</p>
           <p>Body text, buttons, forms and the track list, with tabular numbers for times. Weight 400. Fallback: <code>Helvetica, sans-serif</code>.</p>
         </div>
@@ -138,7 +139,7 @@
       <h2>Description of the dynamic elements</h2>
       <p class="lede">JavaScript will build most of the page content from data and respond to what the user clicks and types.</p>
       <ol class="dynamic-list">
-        <li><strong>Playlist cards built from data.</strong> The library is an array of playlist objects (id, name, owner, cover, tracks). JavaScript loops through it and builds each card with a template literal, then adds the cards to the page. Cover images use <code>loading="lazy"</code>.</li>
+        <li><strong>Playlist cards built from data.</strong> The library is an array of playlist objects (id, name, owner, cover, tracks). JavaScript loops through it and builds each card with a template literal (cover, name, song count, owner, sync stamp and a play button), then adds the cards to the page. Cover images use <code>loading="lazy"</code>.</li>
         <li><strong>Live search.</strong> An <code>input</code> event listener on the search box uses <code>filter()</code> and <code>includes()</code> to show only matching playlists and songs as the user types. If nothing matches, a "No results" message appears.</li>
         <li><strong>Audio player.</strong> One JavaScript <code>Audio</code> object plays the songs. Event listeners control play/pause, next, previous, volume and seeking. The <code>timeupdate</code> event moves the progress bar and updates the time. When a song ends, the next one starts.</li>
         <li><strong>Shuffle and queue.</strong> Play and Shuffle buttons build a queue array. Shuffle makes a copy of the track array and mixes it into a random order.</li>
@@ -161,9 +162,10 @@ SET queue TO an empty array
 SET currentIndex TO 0
 SET audio volume TO saved volume from localStorage, OR 0.8 if none is saved
 
-FUNCTION playQueue(tracks, startIndex)
+FUNCTION playQueue(tracks, startIndex, playlistId)
     SET queue TO tracks
     SET currentIndex TO startIndex
+    REMEMBER playlistId so the player bar can show that playlist's cover
     CALL loadTrack(queue[currentIndex])
 
 FUNCTION loadTrack(track)
@@ -171,7 +173,8 @@ FUNCTION loadTrack(track)
     PLAY audio
     UPDATE player bar title, artist and cover with track info
     ADD track to the front of "recent" in localStorage (keep only 5)
-    HIGHLIGHT the row for this track if it is on the page
+    CALL onTrackChange(track) if the page has one
+        (the playlist page highlights the row, the home page redraws Recently played)
 
 WHEN play/pause button is clicked
     IF audio is paused THEN play audio and show the pause icon
@@ -213,11 +216,11 @@ FUNCTION renderPlaylists(list)
     CLEAR the playlist grid
     IF list is empty THEN show "No playlists match [search term]" and stop
     FOR each playlist in list
-        BUILD a card with a template literal: cover, name, song count, owner, play button
+        BUILD a card with a template literal: cover, name, song count, owner, sync stamp, play button
         LINK the card to playlist.html?id= playlist.id
         ADD the card to the grid
     WHEN a card's play button is clicked
-        CALL playQueue(playlist.tracks, 0) (do not open the playlist page)
+        CALL playQueue(playlist.tracks, 0, playlist.id) (do not open the playlist page)
 
 WHEN the user types in the search box
     SET term TO the search text in lowercase
@@ -253,12 +256,12 @@ WHEN the menu button is clicked
     FILL in the cover, name, owner and song count
     ADD UP all track durations with reduce() and SHOW it as "1 hr 22 min"
     FOR each track (with its index)
-        BUILD a table row: number, title, artist, album, time, heart button
+        BUILD a table row: number, title with its license credit, artist, album, time, heart button
         IF the track is in favorites THEN fill in the heart
 
-WHEN the Play button is clicked       → CALL playQueue(playlist.tracks, 0)
-WHEN the Shuffle button is clicked    → CALL playQueue(shuffle(playlist.tracks), 0)
-WHEN a track row is clicked           → CALL playQueue(playlist.tracks, row index)
+WHEN the Play button is clicked       → CALL playQueue(playlist.tracks, 0, playlist.id)
+WHEN the Shuffle button is clicked    → CALL playQueue(shuffle(playlist.tracks), 0, playlist.id)
+WHEN a track row is clicked           → CALL playQueue(playlist.tracks, row index, playlist.id)
 WHEN a heart button is clicked
     ADD the song to favorites in localStorage, OR remove it if it is already there
     UPDATE the heart icon</pre>
@@ -283,7 +286,7 @@ WHEN a heart button is clicked
         <dt>Search placeholder</dt><dd>Search songs and artists</dd>
         <dt>No results</dt><dd>No playlists match "[search term]"</dd>
         <dt>Section: Team playlists</dt><dd>Synced from Spotify and stored on the TuneVault server. Choose one to see every song.</dd>
-        <dt>Playlist card</dt><dd>[Playlist name] · [24] songs · by [owner]</dd>
+        <dt>Playlist card</dt><dd>[Playlist name]<br>[24] songs · by [owner]<br>Sync stamp: "Synced [time and date]"</dd>
         <dt>Section: Recently played</dt><dd>The last five songs you played on this device.</dd>
         <dt>Recently played (empty)</dt><dd>Nothing yet. Play a song and it will show up here.</dd>
         <dt>Section: Request a playlist</dt><dd>Paste a link to a public Spotify playlist. The server checks for new requests every night and adds the songs to the library.</dd>
